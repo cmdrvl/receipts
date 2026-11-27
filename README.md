@@ -13,7 +13,7 @@ This repo hosts two free, MIT-licensed skills that wrap the [cmdrvl spine](https
 | **[receipts-csv](skills/receipts-csv/)** | shipping | You have two CSVs and want a hash-verified receipt of what changed. Focused, single-purpose. |
 | **[all-the-receipts](skills/all-the-receipts/)** | shipping (CSV mode), expanding | You want one skill that mines receipts from any pair of artifacts. CSV mode runs the same pipeline as `receipts-csv` today; PDF / SEC filings / loan tapes / position files land as flywheel-paired modes ship. |
 
-Both run on the same spine: `shape` (structural gate) → `rvl` (numeric verdict) → `pack seal` (content-addressed evidence pack). Every artifact has a SHA-256 identity. Every stop condition is structured. `pack verify` revalidates the chain offline — no network, no catalog, no trust in the producer.
+Both run on the same spine: `shape` (structural gate) → `rvl` (numeric verdict) → `pack seal` (content-addressed evidence pack). Every artifact has a SHA-256 identity. Every stop condition is structured. `pack verify` revalidates member hashes and the pack manifest offline — no network and no central catalog required (pin or exchange the `pack_id` out-of-band to detect re-sealing, as packs verify content integrity rather than author signatures).
 
 ## Install
 
@@ -70,7 +70,7 @@ bash ~/.claude/skills/receipts-bundle/skills/receipts-csv/scripts/install-spine.
 
 ### Optional: keep your CSV bytes out of the model context
 
-The skills work fine without this. It's a privacy enhancement for people who want a hard guarantee that no AI model in their session reads the raw data.
+The skills work fine without this. It adds an advisory, hook-based read guard (`veil`) that blocks direct agent reads of protected paths while allowing spine verification tools to run locally (see [`veil`'s bypass matrix](https://github.com/cmdrvl/veil/blob/main/docs/bypass-matrix.md) for what hook-only enforcement covers).
 
 If you want it, an interactive setup script walks you through three stages — install the `veil` binary, register the agent-harness hooks, drop a conservative starter config — asking for confirmation before each:
 
@@ -111,7 +111,7 @@ In about 30 seconds you'll see:
   verify: OK
 ```
 
-The bundled sample is a marketing-channel spend reconciliation — what your agency reported vs. what actually hit the bank. `shape` confirms the files line up structurally; `rvl` finds the cells that moved; `pack seal` produces a content-addressed receipt you can keep, share, or push to a fabric. Drop the pack directory anywhere, run `pack verify`, and you can prove integrity from member hashes alone. No network, no catalog, no trust.
+The bundled sample is a marketing-channel spend reconciliation — what your agency reported vs. what actually hit the bank. `shape` confirms the files line up structurally; `rvl` finds the cells that moved; `pack seal` produces a content-addressed receipt you can keep, share, or push to a fabric. Drop the pack directory anywhere, run `pack verify`, and confirm every member matches the pinned `pack_id` offline — no network or central catalog needed.
 
 ## Why this exists
 
