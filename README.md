@@ -140,8 +140,8 @@ receipts/
 
 MIT. Use it freely. Build on it.
 
-## What's next
+## Related CMD+RVL tools & hosted MCPs
 
-Want sealed packs to be discoverable across your fleet — queryable by outcome, provider, lineage? That's what cmdrvl does for clients. Bring the deterministic spine to your data fabric with a metadata catalog connection (part of an outcome retainer or fabric license).
-
-→ See [cmdrvl.com/contact](https://cmdrvl.com/contact)
+- **Interactive CLI demos:** Try `shape`, `rvl`, `pack`, and all 17 open-source tools offline in your browser at **[cmdrvl.com/tools/](https://cmdrvl.com/tools/)**.
+- **Hosted CMBS claim verification (free, no key):** For checking CMBS claims directly against live SEC ABS-EE and 10-D filings (separate from these local CSV skills), connect **[Receipts MCP](https://cmdrvl.com/tools/receipts/)** (`https://receipts.cmdrvl.com/mcp`).
+- **Warehouse lineage & fleet discovery (keyed MCPs):** Want sealed packs connected to upstream provider lineage, catalog grain, or guarded SQL? Pair local skills with keyed **[Reveal MCP](https://cmdrvl.com/tools/reveal/)**, **[Data MCP](https://cmdrvl.com/tools/data/)**, and **[Evidence MCP](https://cmdrvl.com/tools/evidence/)** ([full MCP catalog](https://cmdrvl.com/mcp-servers/)), or explore hands-on workflow engagements at **[cmdrvl.com/packages/](https://cmdrvl.com/packages/)**.
